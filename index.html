@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Green World – Fresh Groceries, Machinjiri</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-deep:   #1a4d2e;
+      --green-mid:    #2d7a4f;
+      --green-light:  #4caf74;
+      --green-pale:   #e8f5ee;
+      --green-glow:   #a8e6bf;
+      --white:        #ffffff;
+      --off-white:    #f7fbf8;
+      --black:        #0d1a12;
+      --charcoal:     #1e2d24;
+      --gray:         #6b7c71;
+      --border:       #d4eadb;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── LOADER ── */
+    #loader {
+      position: fixed; inset: 0; background: var(--green-deep);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999; transition: opacity .6s ease, visibility .6s;
+    }
+    #loader.hide { opacity: 0; visibility: hidden; }
+    .loader-leaf {
+      width: 60px; height: 60px;
+      border: 3px solid rgba(255,255,255,.2);
+      border-top-color: var(--green-glow);
+      border-radius: 50%;
+      animation: spin .9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 0 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+      background: rgba(255,255,255,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(26,77,46,.12); }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 36px; height: 36px; background: var(--green-deep);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+    .nav-logo span {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 1.25rem; color: var(--green-deep);
+      letter-spacing: -.5px;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--charcoal);
+      font-size: .9rem; font-weight: 500; position: relative;
+      transition: color .3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -3px;
+      width: 0; height: 2px; background: var(--green-mid);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--green-mid); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--green-deep); color: var(--white) !important;
+      padding: .45rem 1.1rem; border-radius: 50px;
+      font-weight: 600 !important; transition: background .3s, transform .2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--green-mid) !important; transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span {
+      display: block; width: 24px; height: 2px; background: var(--green-deep);
+      transition: all .3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-deep) 0%, #2a6040 55%, var(--green-mid) 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      padding: 120px 6% 80px;
+    }
+
+    /* animated background circles */
+    .hero-bg-circle {
+      position: absolute; border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero-bg-circle:nth-child(1) { width: 500px; height: 500px; top: -150px; right: -100px; animation-delay: 0s; }
+    .hero-bg-circle:nth-child(2) { width: 300px; height: 300px; bottom: -80px; left: -80px; animation-delay: 2s; }
+    .hero-bg-circle:nth-child(3) { width: 200px; height: 200px; bottom: 120px; right: 200px; animation-delay: 4s; }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: .4; }
+      50%      { transform: scale(1.15); opacity: .7; }
+    }
+
+    .leaf-deco {
+      position: absolute; font-size: clamp(60px, 10vw, 130px);
+      opacity: .07; user-select: none;
+      animation: sway 8s ease-in-out infinite;
+    }
+    .leaf-deco:nth-child(4)  { top: 10%; right: 5%; animation-delay: 0s; }
+    .leaf-deco:nth-child(5)  { bottom: 8%; left: 3%; animation-delay: 3s; font-size: 80px; }
+    @keyframes sway {
+      0%,100% { transform: rotate(-8deg); }
+      50%      { transform: rotate(8deg); }
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 680px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+      color: var(--green-glow); font-size: .8rem; font-weight: 600;
+      padding: .4rem 1rem; border-radius: 50px; letter-spacing: .05em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-badge::before { content: '●'; font-size: .6rem; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.08; font-weight: 900; color: var(--white);
+      animation: fadeUp .9s .1s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--green-glow); }
+
+    .hero-sub {
+      margin-top: 1.4rem; font-size: 1.05rem; line-height: 1.7;
+      color: rgba(255,255,255,.75); max-width: 500px;
+      animation: fadeUp 1s .25s ease both;
+    }
+
+    .hero-actions {
+      margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 1s .4s ease both;
+    }
+    .btn-primary {
+      background: var(--white); color: var(--green-deep);
+      padding: .85rem 2rem; border-radius: 50px;
+      font-weight: 700; font-size: .95rem; text-decoration: none;
+      border: none; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0,0,0,.25); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: .85rem 2rem; border-radius: 50px;
+      font-weight: 600; font-size: .95rem; text-decoration: none;
+      border: 2px solid rgba(255,255,255,.5); cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap;
+      animation: fadeUp 1s .55s ease both;
+    }
+    .stat { color: var(--white); }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; line-height: 1;
+      color: var(--green-glow);
+    }
+    .stat-label { font-size: .78rem; opacity: .7; margin-top: .2rem; text-transform: uppercase; letter-spacing: .08em; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(28px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ── MARQUEE TICKER ── */
+    .ticker {
+      background: var(--green-deep); color: var(--green-glow);
+      padding: .65rem 0; overflow: hidden; white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+      font-size: .85rem; font-weight: 600; letter-spacing: .05em;
+    }
+    .ticker-inner span { margin: 0 2rem; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 90px 6%; }
+    .section-tag {
+      display: inline-block; background: var(--green-pale);
+      color: var(--green-mid); font-size: .78rem; font-weight: 700;
+      padding: .35rem .9rem; border-radius: 50px; letter-spacing: .08em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 900; color: var(--green-deep); line-height: 1.15;
+    }
+    .section-sub {
+      color: var(--gray); font-size: 1rem; line-height: 1.7;
+      max-width: 560px; margin-top: .8rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--off-white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; margin-top: 3.5rem;
+    }
+    .about-image-wrap {
+      position: relative; border-radius: 24px; overflow: hidden;
+    }
+    .about-image-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem; color: rgba(255,255,255,.8); font-size: 5rem;
+      border-radius: 24px; position: relative; overflow: hidden;
+    }
+    .about-image-placeholder p {
+      font-size: .9rem; font-family: 'DM Sans', sans-serif;
+      opacity: .7;
+    }
+    .about-badge {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      background: var(--white); border-radius: 16px;
+      padding: .8rem 1.2rem; display: flex; align-items: center; gap: .7rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,.15);
+    }
+    .badge-icon { font-size: 1.5rem; }
+    .badge-text strong { display: block; font-size: .85rem; color: var(--green-deep); }
+    .badge-text span { font-size: .75rem; color: var(--gray); }
+
+    .about-features { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .feat-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.2rem 1.4rem;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .feat-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(26,77,46,.1); }
+    .feat-icon { font-size: 1.6rem; margin-bottom: .5rem; }
+    .feat-title { font-weight: 700; font-size: .9rem; color: var(--green-deep); }
+    .feat-desc { font-size: .8rem; color: var(--gray); margin-top: .25rem; line-height: 1.5; }
+
+    /* ── WHY US ── */
+    #why { background: var(--white); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .why-card {
+      border: 2px solid var(--border); border-radius: 20px;
+      padding: 2.2rem 1.8rem; text-align: center;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      position: relative; overflow: hidden;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--green-pale), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .why-card:hover { border-color: var(--green-light); transform: translateY(-6px); box-shadow: 0 16px 40px rgba(26,77,46,.12); }
+    .why-card:hover::before { opacity: 1; }
+    .why-card-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--green-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; margin: 0 auto 1.2rem;
+      transition: background .3s;
+    }
+    .why-card:hover .why-card-icon { background: var(--green-light); }
+    .why-card h3 { font-weight: 700; font-size: 1rem; color: var(--green-deep); margin-bottom: .5rem; }
+    .why-card p { font-size: .88rem; color: var(--gray); line-height: 1.65; }
+
+    /* ── OWNER ── */
+    #owner { background: var(--green-deep); }
+    .owner-inner {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 5rem; align-items: center;
+    }
+    .owner-portrait {
+      position: relative; border-radius: 24px; overflow: hidden;
+    }
+    .owner-placeholder {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.04));
+      border: 2px solid rgba(255,255,255,.15);
+      border-radius: 24px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-size: 6rem; gap: .5rem;
+    }
+    .owner-placeholder p { font-size: .85rem; color: rgba(255,255,255,.4); }
+    .owner-quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem; line-height: .8; color: var(--green-glow);
+      opacity: .3; margin-bottom: -.5rem;
+    }
+    .owner-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+      line-height: 1.5; color: var(--white); font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .owner-name {
+      font-weight: 700; font-size: 1.1rem; color: var(--green-glow);
+    }
+    .owner-title { font-size: .85rem; color: rgba(255,255,255,.5); margin-top: .2rem; }
+    .owner-pills { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+    .pill {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.85); font-size: .78rem; font-weight: 600;
+      padding: .35rem .9rem; border-radius: 50px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--off-white); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .svc-card {
+      background: var(--white); border-radius: 20px;
+      padding: 2rem; border: 1px solid var(--border);
+      display: flex; gap: 1.4rem; align-items: flex-start;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .svc-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,77,46,.1); }
+    .svc-icon-wrap {
+      flex-shrink: 0; width: 56px; height: 56px;
+      background: var(--green-pale); border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .svc-title { font-weight: 700; font-size: 1rem; color: var(--green-deep); margin-bottom: .4rem; }
+    .svc-desc { font-size: .87rem; color: var(--gray); line-height: 1.65; }
+
+    /* ── PAYMENT ── */
+    #payment { background: var(--white); }
+    .payment-wrap {
+      margin-top: 3.5rem;
+      background: linear-gradient(135deg, var(--green-deep) 0%, #2a6040 100%);
+      border-radius: 28px; padding: 3.5rem; color: var(--white);
+      display: grid; grid-template-columns: 1.2fr 1fr;
+      gap: 3rem; align-items: center; position: relative; overflow: hidden;
+    }
+    .payment-wrap::before {
+      content: '💳'; position: absolute; right: -20px; bottom: -20px;
+      font-size: 12rem; opacity: .06;
+    }
+    .payment-wrap h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 900; margin-bottom: 1rem;
+    }
+    .payment-wrap p { color: rgba(255,255,255,.75); line-height: 1.7; font-size: .95rem; }
+    .payment-methods { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+    .pay-badge {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      color: var(--white); padding: .5rem 1rem; border-radius: 10px;
+      font-size: .82rem; font-weight: 600; display: flex; align-items: center; gap: .4rem;
+    }
+    .payment-form { background: rgba(255,255,255,.07); border-radius: 20px; padding: 2rem; }
+    .payment-form h4 { font-weight: 700; margin-bottom: 1.2rem; font-size: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: .8rem; opacity: .7; margin-bottom: .4rem; }
+    .form-group input, .form-group select {
+      width: 100%; padding: .75rem 1rem;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 10px; color: var(--white); font-family: 'DM Sans', sans-serif;
+      font-size: .9rem; outline: none; transition: border-color .2s;
+    }
+    .form-group input::placeholder { color: rgba(255,255,255,.4); }
+    .form-group input:focus, .form-group select:focus { border-color: var(--green-glow); }
+    .form-group select option { background: var(--green-deep); }
+    .pay-btn {
+      width: 100%; padding: .9rem;
+      background: var(--white); color: var(--green-deep);
+      border: none; border-radius: 12px; font-weight: 700;
+      font-size: .95rem; cursor: pointer; margin-top: .5rem;
+      transition: transform .2s, box-shadow .2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .pay-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+
+    /* ── LOCATION ── */
+    #location { background: var(--off-white); }
+    .location-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; margin-top: 3.5rem; align-items: start;
+    }
+    .map-placeholder {
+      border-radius: 24px; overflow: hidden;
+      background: linear-gradient(135deg, #1a3a25, #2d6040);
+      aspect-ratio: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: rgba(255,255,255,.7); font-size: 5rem; gap: .8rem;
+      position: relative;
+    }
+    .map-placeholder p { font-size: .9rem; }
+    .map-pin {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -60%);
+      animation: bounce 1.5s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translate(-50%, -60%); }
+      50%      { transform: translate(-50%, -75%); }
+    }
+    .info-card {
+      background: var(--white); border-radius: 20px;
+      padding: 2rem; border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+    .info-row {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: .9rem 0; border-bottom: 1px solid var(--border);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-icon {
+      width: 40px; height: 40px; background: var(--green-pale);
+      border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .info-text strong { display: block; font-size: .9rem; color: var(--green-deep); }
+    .info-text span { font-size: .83rem; color: var(--gray); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--white); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.3fr;
+      gap: 4rem; margin-top: 3.5rem;
+    }
+    .contact-form-card {
+      background: var(--off-white); border-radius: 24px;
+      padding: 2.5rem; border: 1px solid var(--border);
+    }
+    .contact-form-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 1.4rem; color: var(--green-deep);
+      margin-bottom: 1.5rem;
+    }
+    .cf-group { margin-bottom: 1.1rem; }
+    .cf-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--charcoal); margin-bottom: .4rem; }
+    .cf-group input, .cf-group textarea {
+      width: 100%; padding: .8rem 1rem;
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: .9rem;
+      color: var(--black); outline: none; transition: border-color .2s;
+    }
+    .cf-group input:focus, .cf-group textarea:focus { border-color: var(--green-mid); }
+    .cf-group textarea { resize: vertical; min-height: 110px; }
+    .cf-submit {
+      width: 100%; padding: .9rem;
+      background: var(--green-deep); color: var(--white);
+      border: none; border-radius: 12px; font-weight: 700; font-size: .95rem;
+      cursor: pointer; transition: background .2s, transform .2s;
+      font-family: 'DM Sans', sans-serif; margin-top: .5rem;
+    }
+    .cf-submit:hover { background: var(--green-mid); transform: translateY(-2px); }
+
+    .contact-info-side { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-highlight {
+      background: var(--green-deep); border-radius: 24px;
+      padding: 2.5rem; color: var(--white);
+    }
+    .contact-highlight h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900; margin-bottom: 1rem;
+      color: var(--green-glow);
+    }
+    .contact-highlight p { color: rgba(255,255,255,.75); line-height: 1.7; font-size: .92rem; }
+    .social-row { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .soc-btn {
+      flex: 1; padding: .7rem; background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2); border-radius: 12px;
+      color: var(--white); font-size: .82rem; font-weight: 600;
+      text-align: center; text-decoration: none;
+      transition: background .2s;
+    }
+    .soc-btn:hover { background: rgba(255,255,255,.18); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black); color: rgba(255,255,255,.6);
+      padding: 3rem 6%; text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900; color: var(--green-glow);
+      margin-bottom: .5rem; display: block;
+    }
+    footer p { font-size: .83rem; line-height: 1.8; }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .82rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--green-glow); }
+    .footer-divider { width: 60px; height: 2px; background: var(--green-mid); margin: 1.5rem auto; border-radius: 2px; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      background: var(--green-deep); color: var(--white);
+      padding: 1rem 1.5rem; border-radius: 14px;
+      font-size: .9rem; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+      transform: translateY(100px); opacity: 0;
+      transition: transform .4s ease, opacity .4s ease;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .about-grid, .owner-inner, .location-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .why-grid, .services-grid { grid-template-columns: 1fr 1fr; }
+      .payment-wrap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .why-grid, .services-grid, .about-features { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      section { padding: 60px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader"><div class="loader-leaf"></div></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">🌿</div>
+    <span>Green World</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#payment">Pay Online</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="leaf-deco">🍃</div>
+  <div class="leaf-deco">🌱</div>
+
+  <div class="hero-content">
+    <div class="hero-badge">NOW OPEN · MACHINJIRI AREA 5</div>
+    <h1>Best Groceries Shop<br><em>Best services</em><br>All in one shop.</h1>
+    <p class="hero-sub">Green World is Machinjiri's most trusted grocery shop — stocking the finest groceries, quality products with honest prices and a warm smile every time.</p>
+    <div class="hero-actions">
+      <a href="#why" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Customers</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Fresh Products</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Days a Week</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>🏪Sugar</span>
+    <span>🍞 Bread & Bakery</span>
+    <span>🥛 Dairy Products</span>
+    <span>🧴 Household Goods</span>
+    <span>🧴 Hair Products</span>
+    <span>💚 Machinjiri Area 5</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">Who We Are</div>
+  <h2 class="section-heading">More Than Just a Shop —<br>A Community Staple</h2>
+  <p class="section-sub">Since opening our doors in Machinjiri, Green World has been the go-to destination for quality groceries, friendly service, and unbeatable value.</p>
+
+  <div class="about-grid reveal">
+    <div class="about-image-wrap">
+      <div class="about-image-placeholder">
+        <img src="Screenshot 2026-05-31 082401.png" alt="">
+        <p>Green World Store · Machinjiri Area 5</p>
+      </div>
+      <div class="about-badge">
+        <span class="badge-icon">⭐</span>
+        <div class="badge-text">
+          <strong>Top-Rated Shop</strong>
+          <span>Blantyre, Machinjiri</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-tag">Our Promise</div>
+      <h3 class="section-heading" style="font-size:1.8rem;">Quality You Can Trust,<br>Service With a Smile</h3>
+      <p class="section-sub" style="margin-top:.8rem;">We handpick every product on our shelves, keeping quality at the heart of everything we do. Whether it's your daily essentials or a special ingredient — Green World has you covered.</p>
+
+      <div class="about-features">
+        <div class="feat-card">
+          <div class="feat-icon">🤝</div>
+          <div class="feat-title">Quality Products</div>
+          <div class="feat-desc">Restocked daily so you always get the best.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">💰</div>
+          <div class="feat-title">Fair Prices</div>
+          <div class="feat-desc">Honest pricing with no hidden surprises.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🤝</div>
+          <div class="feat-title">Friendly Staff</div>
+          <div class="feat-desc">Always happy to help — warm & welcoming.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📦</div>
+          <div class="feat-title">Wide Selection</div>
+          <div class="feat-desc">From fresh produce to household essentials.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-tag">Why Choose Us</div>
+  <h2 class="section-heading">The Green World Difference</h2>
+  <p class="section-sub">We're not just selling groceries — we're building a better shopping experience for Machinjiri.</p>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-card-icon">🤝</div>
+      <h3>Good Qualities</h3>
+      <p>We order good quality groceries and store them in good storage facilities so that you can pick it up looking brand new</p>
+    </div>
+    <div class="why-card reveal" style="transition-delay:.1s">
+      <div class="why-card-icon">⏰</div>
+      <h3>Open Every Day</h3>
+      <p>We're open 7 days a week from early morning to late evening — because your schedule comes first.</p>
+    </div>
+    <div class="why-card reveal" style="transition-delay:.2s">
+      <div class="why-card-icon">💚</div>
+      <h3>Community Focused</h3>
+      <p>Rooted in Machinjiri, we care deeply about serving our neighbors with honesty and respect.</p>
+    </div>
+    <div class="why-card reveal" style="transition-delay:.3s">
+      <div class="why-card-icon">🏷️</div>
+      <h3>Best Prices</h3>
+      <p>Quality shouldn't break the bank. Our prices are competitive and transparent — always.</p>
+    </div>
+    <div class="why-card reveal" style="transition-delay:.4s">
+      <div class="why-card-icon">🛍️</div>
+      <h3>Fully Stocked</h3>
+      <p>From sugar to lotions and many more — if you need it, we likely have it in store.</p>
+    </div>
+
+</section>
+
+<!-- OWNER -->
+<section id="owner" style="padding:90px 6%;">
+  <div class="owner-inner reveal">
+    <div class="owner-portrait">
+      <div class="owner-placeholder">
+        <img src="deb67f84-c9cb-475c-b657-2204202ccef1.jpg" alt="">
+        <p>Aubrey Khonje · Owner</p>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag" style="background:rgba(255,255,255,.1);color:var(--green-glow);">Meet the Owner</div>
+      <div class="owner-quote-mark">"</div>
+      <p class="owner-quote">"My mission is simple — bring the Best groceries to Machinjiri with a smile. Every customer that walks through our doors deserves the very best."</p>
+      <div class="owner-name">Aubrey Khonje</div>
+      <div class="owner-title">Founder & Owner · Green World Grocery</div>
+      <div class="owner-pills">
+        <span class="pill">🤝 Customer-First</span>
+        <span class="pill">💚 Community-Driven</span>
+        <span class="pill">⭐ Quality-Obsessed</span>
+        <span class="pill">😊 Always Polite</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+ <!--
+<section id="services">
+  <div class="section-tag">What We Offer</div>
+  <h2 class="section-heading">Our Services</h2>
+  <p class="section-sub">We go beyond just selling — we offer a complete shopping experience you can rely on.</p>
+
+  <div class="services-grid">
+    <div class="svc-card reveal">
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.1s">
+      <div class="svc-icon-wrap">🏠</div>
+      <div>
+        <div class="svc-title">Household Essentials</div>
+        <div class="svc-desc">Cleaning supplies, cooking oil, flour, sugar and all your everyday household needs in one place.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.2s">
+      <div class="svc-icon-wrap">📦</div>
+      <div>
+        <div class="svc-title">B</div>
+        <div class="svc-desc">Planning a big event or stocking up? We cater to bulk orders at friendly prices — just ask our team.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.3s">
+      <div class="svc-icon-wrap">📱</div>
+      <div>
+        <div class="svc-title">Mobile Money Payments</div>
+        <div class="svc-desc">Pay seamlessly using Airtel Money or TNM Mpamba and Bank — safe, fast, and convenient for every transaction.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.4s">
+      <div class="svc-icon-wrap">🧾</div>
+      <div>
+        <div class="svc-title">Itemised Receipts</div>
+        <div class="svc-desc">Every purchase comes with a clear, itemised receipt so you always know exactly what you're paying for.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.5s">
+      <div class="svc-icon-wrap">🌅</div>
+      <div>
+        <div class="svc-title">Early Morning Hours</div>
+        <div class="svc-desc">Open from the crack of dawn, Monday to Sunday — perfect for early risers and those heading to work or market.</div>
+      </div>
+    </div>
+  </div>
+</section>
+-->
+<!-- PAYMENT -->
+ <!--
+<section id="payment">
+  <div class="section-tag">Online Payments</div>
+  <h2 class="section-heading">Pay Ahead, Skip the Queue</h2>
+  <p class="section-sub">Use our convenient online payment to settle your bill or place an advance order easily via mobile money.</p>
+
+  <div class="payment-wrap reveal">
+    <div>
+      <h3>Fast & Secure<br>Online Payments</h3>
+      <p>Green World accepts mobile money payments via Paychangu — Malawi's trusted payment gateway. Pay securely from anywhere using Airtel Money or TNM Mpamba.</p>
+      <div class="payment-methods">
+        <div class="pay-badge">📱 Airtel Money</div>
+        <div class="pay-badge">📲 TNM Mpamba</div>
+        <div class="pay-badge">🔒 Nationa bank</div>
+      </div>
+    </div>
+    <div class="payment-form">
+      <h4>Quick Payment</h4>
+      <div class="form-group">
+        <label>Airtel agent Code :</label>
+      </div>
+      <div class="form-group">
+        <label>TNM agent Code :</label>
+      </div>
+      <div class="form-group">
+        <label>Bank Number:</label>
+      </div>
+  </div>
+</section>
+-->
+<!-- LOCATION -->
+<section id="location">
+  <div class="section-tag">Find Us</div>
+  <h2 class="section-heading">We're Right in<br>Your Neighbourhood</h2>
+  <p class="section-sub">Conveniently located in Machinjiri Area 5, Blantyre — easy to find and always ready to serve you.</p>
+
+  <div class="location-grid reveal">
+    <div class="map-placeholder">
+      <div class="map-pin" style="font-size:3rem;"><img src="Screenshot 2026-05-31 082240.png" alt=""></div>
+      <p style="font-size:.85rem;opacity:.6;margin-top:5rem;">Machinjiri Area 5, Blantyre</p>
+    </div>
+    <div>
+      <div class="info-card">
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>Address</strong>
+            <span>Area 5, Machinjiri, Blantyre, Malawi</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <strong>Opening Hours</strong>
+            <span>Mon – Sat: 6:30 AM – 8:30 PM<br>Sunday: 6:30 AM – 8:30 PM</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <strong>Phone</strong>
+            <span>+265 891016241</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">👨‍💼</div>
+          <div class="info-text">
+            <strong>Shop Owner</strong>
+            <span>Aubrey Khonje</span>
+          </div>
+        </div>
+      </div>
+      <a href="https://maps.app.goo.gl/4X73DaVSpgTKRtcS6" target="_blank" class="btn-primary" style="display:inline-block;margin-top:.5rem;">
+        🗺️ Open in Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get in Touch</div>
+  <h2 class="section-heading">We'd Love to Hear From You</h2>
+  <p class="section-sub">Have a question, a bulk order request, or just want to say hi? Drop us a message and Aubrey or the team will get back to you promptly.</p>
+
+  <div class="contact-grid">
+    <div class="contact-form-card reveal">
+      <h3>Send a Message</h3>
+      <div class="cf-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name" id="cf-name"/>
+      </div>
+      <div class="cf-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" placeholder="+265 XXX XXX XXX" id="cf-phone"/>
+      </div>
+      <div class="cf-group">
+        <label>Your Message</label>
+        <textarea placeholder="How can we help you today?" id="cf-msg"></textarea>
+      </div>
+      <button class="cf-submit" onclick="sendMessage()">📨 Send Message</button>
+    </div>
+
+    <div class="contact-info-side reveal" style="transition-delay:.15s">
+      <div class="contact-highlight">
+        <h3>Visit Us Today!</h3>
+        <p>Walk into Green World at Machinjiri Area 5 and experience the freshest groceries in Blantyre. Aubrey and the team are always happy to welcome you with a smile.</p>
+        <p style="margin-top:.8rem;">We take pride in being more than just a shop — we're a trusted part of the Machinjiri community.</p>
+        <div class="social-row">
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-row">
+          <div class="info-icon">⭐</div>
+          <div class="info-text">
+            <strong>Customer Rating</strong>
+            <span>5 stars · Loved by the community</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📦</div>
+          <div class="info-text">
+            <strong>Products Coming Soon</strong>
+            <span>Online catalogue launching shortly!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">🌿 Green World</span>
+  <p>Fresh Groceries · Machinjiri Area 5, Blantyre, Malawi</p>
+  <p>Owner: Aubrey Khonje &nbsp;·&nbsp; Open 7 Days a Week</p>
+  <div class="footer-divider"></div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#why">services</a>
+    <a href="#location">Location</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p style="margin-top:1.5rem;font-size:.75rem;opacity:.4;">© 2025 Green World Grocery Shop. All rights reserved.</p>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✅ Message sent! We'll be in touch soon.</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+  emailjs.init("w4b8SBE-WPxbvodiw");
+</script>
+<script>
+  // Loader
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('hide'), 600);
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'fixed';
+    links.style.top = '70px'; links.style.left = '0'; links.style.right = '0';
+    links.style.background = 'white';
+    links.style.padding = '1.5rem 6%';
+    links.style.borderTop = '1px solid var(--border)';
+    links.style.boxShadow = '0 8px 24px rgba(0,0,0,.1)';
+    links.style.gap = '1rem';
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+/*
+  // Contact form
+  function sendMessage() {
+    const name = document.getElementById('cf-name').value.trim();
+    const phone = document.getElementById('cf-phone').value.trim();
+    const msg = document.getElementById('cf-msg').value.trim();
+    if (!name || !phone || !msg) { showToast('⚠️ Please fill in all fields.'); return; }
+    showToast('✅ Message sent! Aubrey will get back to you soon.');
+    document.getElementById('cf-name').value = '';
+    document.getElementById('cf-phone').value = '';
+    document.getElementById('cf-msg').value = '';
+  }
+*/
+function sendMessage() {
+    const name = document.getElementById('cf-name').value.trim();
+    const phone = document.getElementById('cf-phone').value.trim();
+    const msg = document.getElementById('cf-msg').value.trim();
+
+    if (!name || !phone || !msg) {
+        showToast('⚠️ Please fill in all fields.');
+        return;
+    }
+
+    const templateParams = {
+        name: name,
+        number: phone,
+        message: msg
+    };
+
+    emailjs.send(
+        "service_0w19jzw",
+        "template_6ve7lya",
+        templateParams
+    )
+    .then(function(response) {
+        showToast('✅ Message sent! Aubrey will get back to you soon.');
+
+        document.getElementById('cf-name').value = '';
+        document.getElementById('cf-phone').value = '';
+        document.getElementById('cf-msg').value = '';
+    })
+    .catch(function(error) {
+        console.error("EmailJS Error:", error);
+        showToast('❌ Failed to send message. Please try again.');
+    });
+}
+  /*
+  //javascript
+// Payment
+  function initiatePayment() {
+    const name   = document.getElementById('pay-name').value.trim();
+    const phone  = document.getElementById('pay-phone').value.trim();
+    const amount = document.getElementById('pay-amount').value.trim();
+    const method = document.getElementById('pay-method').value;
+    if (!name || !phone || !amount || !method) {
+      showToast('⚠️ Please complete all payment fields.'); return;
+    }
+    if (isNaN(amount) || Number(amount) < 100) {
+      showToast('⚠️ Please enter a valid amount (min MWK 100).'); return;
+    }
+    // Paychangu integration placeholder — replace with live keys
+    showToast('🔄 Redirecting to Paychangu…');
+    setTimeout(() => {
+      const paychanguUrl = `https://paychangu.com/pay?merchant=greenworld&name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}&amount=${amount}&method=${method}&ref=GW-${Date.now()}`;
+      // Uncomment to enable live redirect:
+      // window.open(paychanguUrl, '_blank');
+      showToast('✅ Payment initiated via ' + (method === 'airtel' ? 'Airtel Money' : 'TNM Mpamba') + '!');
+    }, 1200);
+  }
+*/
+
+</script>
+</body>
+</html>
